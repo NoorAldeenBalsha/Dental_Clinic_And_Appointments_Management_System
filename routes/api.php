@@ -1,16 +1,18 @@
 <?php
 
 use App\Http\Controllers\Api\Auth\AuthController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\Clinic\DoctorController;
+use App\Http\Controllers\Api\Clinic\PatientController;
+use App\Http\Controllers\Api\Clinic\SpecialtyController;
 use App\Http\Controllers\Api\RBAC\PermissionController;
 use App\Http\Controllers\Api\RBAC\RoleController;
+use Illuminate\Support\Facades\Route;
 
 // Public Authentication Routes
 Route::prefix('auth')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
     Route::post('/login', [AuthController::class, 'login']);
 
-    // Protected Authentication Routes
     Route::middleware('auth:api')->group(function () {
         Route::get('/me', [AuthController::class, 'me']);
         Route::post('/refresh', [AuthController::class, 'refresh']);
@@ -18,8 +20,17 @@ Route::prefix('auth')->group(function () {
     });
 });
 
-// Dynamic Roles & Permissions Management (RBAC)
+// Public Clinic Catalog & Available Slots Exploration (Guest & Authenticated)
+Route::get('/specialties', [SpecialtyController::class, 'index']);
+Route::get('/specialties/{specialty}', [SpecialtyController::class, 'show']);
+
+Route::get('/doctors', [DoctorController::class, 'index']);
+Route::get('/doctors/{doctor}', [DoctorController::class, 'show']);
+Route::get('/doctors/{doctor}/available-slots', [DoctorController::class, 'availableSlots']);
+
+// Protected Routes
 Route::middleware('auth:api')->group(function () {
+    // Dynamic Roles & Permissions Management (RBAC)
     Route::get('/permissions', [PermissionController::class, 'index'])
         ->middleware('permission:permissions.view-all');
 
@@ -45,4 +56,32 @@ Route::middleware('auth:api')->group(function () {
 
     Route::post('/users/{user}/assign-role', [RoleController::class, 'assignToUser'])
         ->middleware('permission:users.assign-role');
+
+    // Specialties Management
+    Route::post('/specialties', [SpecialtyController::class, 'store'])
+        ->middleware('permission:specialties.create');
+    Route::put('/specialties/{specialty}', [SpecialtyController::class, 'update'])
+        ->middleware('permission:specialties.update');
+    Route::delete('/specialties/{specialty}', [SpecialtyController::class, 'destroy'])
+        ->middleware('permission:specialties.delete');
+
+    // Doctors & Schedules Management
+    Route::post('/doctors', [DoctorController::class, 'store'])
+        ->middleware('permission:doctors.create');
+    Route::put('/doctors/{doctor}', [DoctorController::class, 'update'])
+        ->middleware('permission:doctors.update');
+    Route::delete('/doctors/{doctor}', [DoctorController::class, 'destroy'])
+        ->middleware('permission:doctors.delete');
+    Route::post('/doctors/{doctor}/specialties', [DoctorController::class, 'syncSpecialties'])
+        ->middleware('permission:doctors.sync-specialties');
+    Route::put('/doctors/{doctor}/schedules', [DoctorController::class, 'updateSchedules'])
+        ->middleware('permission:doctors.manage-schedules');
+
+    // Patients Management (Receptionist & Admin)
+    Route::get('/patients', [PatientController::class, 'index'])
+        ->middleware('permission:patients.view-all');
+    Route::post('/patients', [PatientController::class, 'store'])
+        ->middleware('permission:patients.create');
+    Route::post('/patients/{patient}/unrestrict', [PatientController::class, 'unrestrict'])
+        ->middleware('permission:patients.unrestrict');
 });
