@@ -12,14 +12,12 @@ use App\Http\Resources\RoleResource;
 use App\Http\Resources\UserResource;
 use App\Models\User;
 use App\Services\RBAC\RoleService;
-use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
 
 class RoleController extends Controller
 {
-    use ApiResponse;
 
     public function __construct(
         private readonly RoleService $roleService
@@ -32,7 +30,7 @@ class RoleController extends Controller
             permission: $request->query('permission')
         );
 
-        return $this->successResponse(
+        return self::success(
             data: RoleResource::collection($roles),
             message: 'Roles retrieved successfully.'
         );
@@ -42,7 +40,7 @@ class RoleController extends Controller
     public function show(Role $role): JsonResponse {
         $role->load('permissions:id,name,guard_name')->loadCount('permissions');
 
-        return $this->successResponse(
+        return self::success(
             data: new RoleResource($role),
             message: 'Role details retrieved successfully.'
         );
@@ -52,7 +50,7 @@ class RoleController extends Controller
     public function permissions(Role $role): JsonResponse {
         $role->load('permissions:id,name,guard_name');
 
-        return $this->successResponse(
+        return self::success(
             data: [
                 'role' => [
                     'id' => $role->id,
@@ -73,7 +71,7 @@ class RoleController extends Controller
             permissions: $validated['permissions']
         );
 
-        return $this->successResponse(
+        return self::success(
             data: new RoleResource($role),
             message: 'Role created successfully.',
             statusCode: 201
@@ -84,7 +82,7 @@ class RoleController extends Controller
     public function update(UpdateRoleRequest $request, Role $role): JsonResponse {
         $updatedRole = $this->roleService->updateRole($role, $request->validated());
 
-        return $this->successResponse(
+        return self::success(
             data: new RoleResource($updatedRole),
             message: 'Role updated successfully.'
         );
@@ -94,7 +92,7 @@ class RoleController extends Controller
     public function destroy(Role $role): JsonResponse  {
         $this->roleService->deleteRole($role);
 
-        return $this->successResponse(
+        return self::success(
             data: null,
             message: 'Role deleted successfully.'
         );
@@ -107,7 +105,7 @@ class RoleController extends Controller
             permissions: $request->validated('permissions')
         );
 
-        return $this->successResponse(
+        return self::success(
             data: new RoleResource($updatedRole),
             message: 'Permissions assigned to role successfully.'
         );
@@ -120,7 +118,7 @@ class RoleController extends Controller
             permissions: $request->validated('permissions')
         );
 
-        return $this->successResponse(
+        return self::success(
             data: new RoleResource($updatedRole),
             message: 'Permissions revoked from role successfully.'
         );
@@ -133,7 +131,7 @@ class RoleController extends Controller
             roleName: $request->validated('role')
         );
 
-        return $this->successResponse(
+        return self::success(
             data: new UserResource($updatedUser),
             message: 'Role assigned to user successfully.'
         );

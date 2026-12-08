@@ -7,15 +7,12 @@ use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
-use App\Traits\ApiResponse;
+
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Tymon\JWTAuth\JWTGuard;
 
-class AuthController extends Controller
-{
-    use ApiResponse;
-
+class AuthController extends Controller {
     // Register a new patient account and return a JWT access token.
     public function register(RegisterRequest $request): JsonResponse {
         $user = DB::transaction(function () use ($request): User {
@@ -31,7 +28,7 @@ class AuthController extends Controller
 
         $user->load(['roles', 'permissions']);
 
-        return $this->successResponse(
+        return self::success(
             data: $this->formatTokenPayload($token, $user),
             message: 'Patient account registered successfully.',
             statusCode: 201
@@ -46,15 +43,17 @@ class AuthController extends Controller
         $token = $guard->attempt($request->validated());
 
         if (! $token) {
-            // Generic error message prevents user enumeration attacks
-            return $this->errorResponse( message: 'Invalid email or password.',statusCode: 401);
+            return self::error(
+                message: 'Invalid email or password.',
+                statusCode: 401
+            );
         }
 
         /** @var User $user */
         $user = $guard->user();
         $user->load(['roles', 'permissions']);
 
-        return $this->successResponse(
+        return self::success(
             data: $this->formatTokenPayload($token, $user),
             message: 'Logged in successfully.'
         );
@@ -66,7 +65,7 @@ class AuthController extends Controller
         $user = auth('api')->user();
         $user->load(['roles', 'permissions']);
 
-        return $this->successResponse(
+        return self::success(
             data: new UserResource($user),
             message: 'Authenticated user profile retrieved successfully.'
         );
@@ -82,7 +81,7 @@ class AuthController extends Controller
         $user = $guard->user();
         $user->load(['roles', 'permissions']);
 
-        return $this->successResponse(
+        return self::success(
             data: $this->formatTokenPayload($newToken, $user),
             message: 'Access token refreshed successfully.'
         );
@@ -94,17 +93,13 @@ class AuthController extends Controller
         $guard = auth('api');
         $guard->logout();
 
-        return $this->successResponse(
+        return self::success(
             data: null,
             message: 'Logged out successfully.'
         );
     }
 
-    /**
-     * Format the standard JWT authentication payload.
-     *
-     * @return array<string, mixed>
-     */
+    // Format the standard JWT authentication payload.
     private function formatTokenPayload(string $token, User $user): array {
         /** @var JWTGuard $guard */
         $guard = auth('api');

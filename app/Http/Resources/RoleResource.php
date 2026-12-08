@@ -7,11 +7,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class RoleResource extends JsonResource
 {
-    /**
-     * Transform the role model into a clean JSON array.
-     *
-     * @return array<string, mixed>
-     */
+    // Transform the role model into a clean JSON array.
     public function toArray(Request $request): array {
         return [
             'id' => $this->id,

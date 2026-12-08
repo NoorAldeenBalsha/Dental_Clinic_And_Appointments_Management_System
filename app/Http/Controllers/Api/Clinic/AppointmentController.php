@@ -7,16 +7,14 @@ use App\Http\Requests\Appointment\BookAppointmentRequest;
 use App\Http\Requests\Appointment\CancelAppointmentRequest;
 use App\Http\Resources\AppointmentResource;
 use App\Models\Appointment;
-use App\Models\User;
 use App\Services\Appointment\AppointmentService;
-use App\Traits\ApiResponse;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class AppointmentController extends Controller
 {
-    use ApiResponse, AuthorizesRequests;
+    use  AuthorizesRequests;
 
     public function __construct(
         private readonly AppointmentService $appointmentService
@@ -28,7 +26,7 @@ class AppointmentController extends Controller
             $request->only(['status', 'doctor_id', 'patient_id', 'specialty_id', 'date', 'timeframe'])
         );
 
-        return $this->successResponse(
+        return self::success(
             data: AppointmentResource::collection($appointments),
             message: 'Appointments retrieved successfully.'
         );
@@ -43,7 +41,7 @@ class AppointmentController extends Controller
             filters: $request->only(['status', 'specialty_id', 'date', 'timeframe'])
         );
 
-        return $this->successResponse(
+        return self::success(
             data: AppointmentResource::collection($appointments),
             message: 'Your appointments retrieved successfully.'
         );
@@ -55,7 +53,7 @@ class AppointmentController extends Controller
 
         $appointment->load(['patient', 'doctor.doctorProfile', 'specialty', 'bookedBy', 'cancelledBy', 'medicalRecord']);
 
-        return $this->successResponse(
+        return self::success(
             data: new AppointmentResource($appointment),
             message: 'Appointment details retrieved successfully.'
         );
@@ -70,7 +68,7 @@ class AppointmentController extends Controller
             data: $request->validated()
         );
 
-        return $this->successResponse(
+        return self::success(
             data: new AppointmentResource($appointment),
             message: 'Appointment booked successfully.',
             statusCode: 201
@@ -89,7 +87,7 @@ class AppointmentController extends Controller
             reason: $request->validated('reason')
         );
 
-        return $this->successResponse(
+        return self::success(
             data: new AppointmentResource($cancelledAppointment),
             message: 'Appointment cancelled successfully.'
         );
@@ -99,7 +97,7 @@ class AppointmentController extends Controller
     public function confirm(Appointment $appointment): JsonResponse {
         $confirmedAppointment = $this->appointmentService->confirm($appointment);
 
-        return $this->successResponse(
+        return self::success(
             data: new AppointmentResource($confirmedAppointment),
             message: 'Appointment confirmed successfully.'
         );
@@ -109,7 +107,7 @@ class AppointmentController extends Controller
     public function markArrived(Appointment $appointment): JsonResponse {
         $arrivedAppointment = $this->appointmentService->markArrived($appointment);
 
-        return $this->successResponse(
+        return self::success(
             data: new AppointmentResource($arrivedAppointment),
             message: 'Patient arrival recorded successfully.'
         );
@@ -125,7 +123,7 @@ class AppointmentController extends Controller
             ? 'Appointment marked as no-show. Patient has accumulated 2 no-shows within 60 days and is now restricted for 14 days.'
             : 'Appointment marked as no-show.';
 
-        return $this->successResponse(
+        return self::success(
             data: [
                 'appointment' => new AppointmentResource($result['appointment']),
                 'restriction_applied' => $result['restriction_applied'],

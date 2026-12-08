@@ -12,9 +12,6 @@ class RegisterRequest extends FormRequest
         return true;
     }
 
-    /**
-     * @return array<string, mixed>
-     */
     public function rules(): array {
         return [
             'first_name' => ['required', 'string', 'max:100'],

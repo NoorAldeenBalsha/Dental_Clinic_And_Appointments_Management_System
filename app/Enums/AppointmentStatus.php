@@ -29,11 +29,7 @@ enum AppointmentStatus: string
         ];
     }
 
-    /**
-     * All allowed status string values.
-     *
-     * @return array<int, string>
-     */
+    // All allowed status string values.
     public static function values(): array {return array_column(self::cases(), 'value');}
 
     public function isActive(): bool{ return in_array($this->value, self::activeValues(), true);}

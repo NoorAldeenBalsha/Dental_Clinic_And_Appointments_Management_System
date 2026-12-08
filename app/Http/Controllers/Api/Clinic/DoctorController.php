@@ -12,14 +12,10 @@ use App\Http\Resources\DoctorResource;
 use App\Models\User;
 use App\Services\Clinic\DoctorService;
 use App\Services\Clinic\SlotGeneratorService;
-use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-class DoctorController extends Controller
-{
-    use ApiResponse;
-
+class DoctorController extends Controller {
     public function __construct(
         private readonly DoctorService $doctorService,
         private readonly SlotGeneratorService $slotGeneratorService
@@ -36,7 +32,7 @@ class DoctorController extends Controller
             search: $request->query('search')
         );
 
-        return $this->successResponse(
+        return self::success(
             data: DoctorResource::collection($doctors),
             message: 'Doctors retrieved successfully.'
         );
@@ -52,7 +48,7 @@ class DoctorController extends Controller
             'schedules' => fn ($q) => $q->orderBy('day_of_week')->orderBy('start_time'),
         ]);
 
-        return $this->successResponse(
+        return self::success(
             data: new DoctorResource($doctor),
             message: 'Doctor profile retrieved successfully.'
         );
@@ -63,7 +59,7 @@ class DoctorController extends Controller
         $date = $request->validated('date');
         $slots = $this->slotGeneratorService->getAvailableSlots($doctor, $date);
 
-        return $this->successResponse(
+        return self::success(
             data: [
                 'doctor_id' => $doctor->id,
                 'doctor_name' => $doctor->full_name,
@@ -80,7 +76,7 @@ class DoctorController extends Controller
     public function store(StoreDoctorRequest $request): JsonResponse {
         $doctor = $this->doctorService->createDoctor($request->validated());
 
-        return $this->successResponse(
+        return self::success(
             data: new DoctorResource($doctor),
             message: 'Doctor created successfully.',
             statusCode: 201
@@ -91,7 +87,7 @@ class DoctorController extends Controller
     public function update(UpdateDoctorRequest $request, User $doctor): JsonResponse {
         $updatedDoctor = $this->doctorService->updateDoctor($doctor, $request->validated());
 
-        return $this->successResponse(
+        return self::success(
             data: new DoctorResource($updatedDoctor),
             message: 'Doctor updated successfully.'
         );
@@ -101,7 +97,7 @@ class DoctorController extends Controller
     public function destroy(User $doctor): JsonResponse {
         $this->doctorService->deleteDoctor($doctor);
 
-        return $this->successResponse(
+        return self::success(
             data: null,
             message: 'Doctor deleted successfully.'
         );
@@ -114,7 +110,7 @@ class DoctorController extends Controller
             specialtyIds: $request->validated('specialty_ids')
         );
 
-        return $this->successResponse(
+        return self::success(
             data: new DoctorResource($updatedDoctor),
             message: 'Doctor specialties updated successfully.'
         );
@@ -127,7 +123,7 @@ class DoctorController extends Controller
             schedules: $request->validated('schedules')
         );
 
-        return $this->successResponse(
+        return self::success(
             data: [
                 'doctor' => new DoctorResource($result['doctor']),
                 'conflicting_appointments_count' => $result['conflicting_appointments_count'],

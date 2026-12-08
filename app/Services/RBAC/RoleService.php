@@ -14,11 +14,7 @@ class RoleService
     private const PRIMARY_ADMIN_ROLE = 'admin';
     private const PRIMARY_ADMIN_EMAIL = 'admin@clinic.com';
 
-    /**
-     * List all roles for the API guard with optional search and permission filtering.
-     *
-     * @return Collection<int, Role>
-     */
+    // List all roles for the API guard with optional search and permission filtering.
     public function listRoles(?string $search = null, ?string $permission = null): Collection {
         return Role::query()
             ->where('guard_name', 'api')
@@ -33,11 +29,7 @@ class RoleService
             ->get();
     }
 
-    /**
-     * List all available permissions for the API guard with optional search and group prefix filter.
-     *
-     * @return Collection<int, Permission>
-     */
+    // List all available permissions for the API guard with optional search and group prefix filter.
     public function listPermissions(?string $search = null, ?string $group = null): Collection {
         return Permission::query()
             ->where('guard_name', 'api')
@@ -47,11 +39,7 @@ class RoleService
             ->get();
     }
 
-    /**
-     * Create a new dynamic role and assign its initial permissions.
-     *
-     * @param  array<int, string>  $permissions
-     */
+    //Create a new dynamic role and assign its initial permissions.
     public function createRole(string $name, array $permissions): Role {
         return DB::transaction(function () use ($name, $permissions): Role {
             $role = Role::create([
@@ -65,12 +53,7 @@ class RoleService
         });
     }
 
-    /**
-     * Update a role's name and/or replace its permissions (protects primary admin role).
-     *
-     * @param  array<string, mixed>  $data
-     * @throws BusinessRuleException
-     */
+    // Update a role's name and/or replace its permissions (protects primary admin role).
     public function updateRole(Role $role, array $data): Role {
         $this->ensureNotPrimaryAdminRole($role, 'The primary Admin role cannot be modified.');
 
@@ -87,11 +70,7 @@ class RoleService
         });
     }
 
-    /**
-     * Delete a dynamic role (protects primary admin role and roles currently assigned to users).
-     *
-     * @throws BusinessRuleException
-     */
+    //Delete a dynamic role (protects primary admin role and roles currently assigned to users).
     public function deleteRole(Role $role): void {
         $this->ensureNotPrimaryAdminRole($role, 'The primary Admin role cannot be deleted.');
 
@@ -105,23 +84,14 @@ class RoleService
         $role->delete();
     }
 
-    /**
-     * Grant additional permissions to an existing role without removing current ones.
-     *
-     * @param  array<int, string>  $permissions
-     */
+    // Grant additional permissions to an existing role without removing current ones.
     public function assignPermissions(Role $role, array $permissions): Role {
         $role->givePermissionTo($permissions);
 
         return $role->load('permissions:id,name,guard_name')->loadCount('permissions');
     }
 
-    /**
-     * Revoke specific permissions from an existing role (protects primary admin role).
-     *
-     * @param  array<int, string>  $permissions
-     * @throws BusinessRuleException
-     */
+    // Revoke specific permissions from an existing role (protects primary admin role).
     public function revokePermissions(Role $role, array $permissions): Role {
         $this->ensureNotPrimaryAdminRole($role, 'Permissions cannot be revoked from the primary Admin role.');
 
@@ -130,11 +100,7 @@ class RoleService
         return $role->load('permissions:id,name,guard_name')->loadCount('permissions');
     }
 
-    /**
-     * Assign a role to a user (protects the primary super-admin account from demotion).
-     *
-     * @throws BusinessRuleException
-     */
+    // Assign a role to a user (protects the primary super-admin account from demotion).
     public function assignRoleToUser(User $user, string $roleName): User {
         if ($user->email === self::PRIMARY_ADMIN_EMAIL && $roleName !== self::PRIMARY_ADMIN_ROLE) {
             throw new BusinessRuleException(
@@ -158,11 +124,7 @@ class RoleService
         return $user->load(['roles', 'permissions']);
     }
 
-    /**
-     * Guard against modifying or deleting the primary admin role.
-     *
-     * @throws BusinessRuleException
-     */
+    // Guard against modifying or deleting the primary admin role.
     private function ensureNotPrimaryAdminRole(Role $role, string $message): void {
         if ($role->name === self::PRIMARY_ADMIN_ROLE) {
             throw new BusinessRuleException($message, 403);

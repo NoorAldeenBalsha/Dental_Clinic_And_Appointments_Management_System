@@ -1,6 +1,7 @@
 <?php
 
 use App\Exceptions\BusinessRuleException;
+use App\Http\Controllers\Controller;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Auth\AuthenticationException;
 use Spatie\Permission\Exceptions\UnauthorizedException as SpatieUnauthorizedException;
@@ -33,50 +34,35 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        // Force JSON rendering for all API routes
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request, Throwable $e): bool => $request->is('api/*') || $request->expectsJson()
         );
 
         // Domain & business rule violations (403, 409, 422, etc.)
-        $exceptions->render(function (BusinessRuleException $e, Request $request) {
-            return response()->json([
-                'success' => false,
-                'message' => $e->getMessage(),
-                'data' => null,
-                'errors' => $e->getErrors(),
-            ], $e->getStatusCode());
-        });
+        $exceptions->render(fn (BusinessRuleException $e, Request $request) => Controller::error(
+            message: $e->getMessage(),
+            statusCode: $e->getStatusCode(),
+            errors: $e->getErrors()
+        ));
 
         // Input validation errors (422)
-        $exceptions->render(function (ValidationException $e, Request $request) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Validation failed.',
-                'data' => null,
-                'errors' => $e->errors(),
-            ], 422);
-        });
+        $exceptions->render(fn (ValidationException $e, Request $request) => Controller::error(
+            message: 'Validation failed.',
+            statusCode: 422,
+            errors: $e->errors()
+        ));
 
         // Unauthenticated or invalid/expired JWT token (401)
-        $exceptions->render(function (AuthenticationException|JWTException $e, Request $request) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Unauthenticated. Please provide a valid access token.',
-                'data' => null,
-                'errors' => null,
-            ], 401);
-        });
-
+        $exceptions->render(fn (AuthenticationException|JWTException $e, Request $request) => Controller::error(
+                    message: 'Unauthenticated. Please provide a valid access token.',
+                    statusCode: 401
+        ));
+        
         // Forbidden by Spatie middleware or Eloquent Policy (403)
-        $exceptions->render(function (SpatieUnauthorizedException|AccessDeniedHttpException $e, Request $request) {
-            return response()->json([
-                'success' => false,
-                'message' => $e->getMessage() ?: 'You are not authorized to perform this action.',
-                'data' => null,
-                'errors' => null,
-            ], 403);
-        });
+        $exceptions->render(fn (SpatieUnauthorizedException|AccessDeniedHttpException $e, Request $request) => Controller::error(
+            message: $e->getMessage() ?: 'You are not authorized to perform this action.',
+            statusCode: 403
+        ));
 
         // Missing model record or undefined route (404)
         $exceptions->render(function (NotFoundHttpException $e, Request $request) {
@@ -84,23 +70,14 @@ return Application::configure(basePath: dirname(__DIR__))
                 ? 'The requested resource was not found.'
                 : 'The requested API endpoint does not exist.';
 
-            return response()->json([
-                'success' => false,
-                'message' => $message,
-                'data' => null,
-                'errors' => null,
-            ], 404);
+            return Controller::error(message: $message, statusCode: 404);
         });
 
         // Wrong HTTP verb (405)
-        $exceptions->render(function (MethodNotAllowedHttpException $e, Request $request) {
-            return response()->json([
-                'success' => false,
-                'message' => 'HTTP method is not allowed for this endpoint.',
-                'data' => null,
-                'errors' => null,
-            ], 405);
-        });
+        $exceptions->render(fn (MethodNotAllowedHttpException $e, Request $request) => Controller::error(
+            message: 'HTTP method is not allowed for this endpoint.',
+            statusCode: 405
+        ));
 
         // Fallback for any unhandled HTTP or server exceptions (500)
         $exceptions->render(function (Throwable $e, Request $request) {
@@ -109,11 +86,6 @@ return Application::configure(basePath: dirname(__DIR__))
                 ? 'An unexpected internal server error occurred.'
                 : ($e->getMessage() ?: 'An unexpected error occurred.');
 
-            return response()->json([
-                'success' => false,
-                'message' => $message,
-                'data' => null,
-                'errors' => null,
-            ], $statusCode);
+            return Controller::error(message: $message, statusCode: $statusCode);
         });
     })->create();

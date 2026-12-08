@@ -7,7 +7,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Clinic\StorePatientRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
-use App\Traits\ApiResponse;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -16,8 +15,6 @@ use Illuminate\Support\Str;
 
 class PatientController extends Controller
 {
-    use ApiResponse;
-
     // List or search patients (for Receptionist & Admin).
     public function index(Request $request): JsonResponse {
         $search = $request->query('search');
@@ -37,7 +34,7 @@ class PatientController extends Controller
             ->orderByDesc('id')
             ->get();
 
-        return $this->successResponse(
+        return self::success(
             data: UserResource::collection($patients),
             message: 'Patients retrieved successfully.'
         );
@@ -65,7 +62,7 @@ class PatientController extends Controller
 
         $patient->load('roles');
 
-        return $this->successResponse(
+        return self::success(
             data: new UserResource($patient),
             message: 'Patient account created successfully.',
             statusCode: 201
@@ -87,7 +84,7 @@ class PatientController extends Controller
             'last_restriction_reset_at' => Carbon::now(),
         ]);
 
-        return $this->successResponse(
+        return self::success(
             data: new UserResource($patient->fresh()),
             message: 'Patient booking restriction has been lifted successfully.'
         );

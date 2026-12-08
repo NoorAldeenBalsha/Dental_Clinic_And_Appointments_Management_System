@@ -8,14 +8,10 @@ use App\Http\Requests\Clinic\StoreSpecialtyRequest;
 use App\Http\Requests\Clinic\UpdateSpecialtyRequest;
 use App\Http\Resources\SpecialtyResource;
 use App\Models\Specialty;
-use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-class SpecialtyController extends Controller
-{
-    use ApiResponse;
-
+class SpecialtyController extends Controller {
     // Display all dental specialties with doctors count and optional search.
     public function index(Request $request): JsonResponse {
         $search = $request->query('search');
@@ -26,7 +22,7 @@ class SpecialtyController extends Controller
             ->orderBy('id')
             ->get();
 
-        return $this->successResponse(
+        return self::success(
             data: SpecialtyResource::collection($specialties),
             message: 'Specialties retrieved successfully.'
         );
@@ -36,7 +32,7 @@ class SpecialtyController extends Controller
     public function show(Specialty $specialty): JsonResponse {
         $specialty->loadCount('doctors');
 
-        return $this->successResponse(
+        return self::success(
             data: new SpecialtyResource($specialty),
             message: 'Specialty retrieved successfully.'
         );
@@ -47,7 +43,7 @@ class SpecialtyController extends Controller
         $specialty = Specialty::create($request->validated());
         $specialty->loadCount('doctors');
 
-        return $this->successResponse(
+        return self::success(
             data: new SpecialtyResource($specialty),
             message: 'Specialty created successfully.',
             statusCode: 201
@@ -59,7 +55,7 @@ class SpecialtyController extends Controller
         $specialty->update($request->validated());
         $specialty->loadCount('doctors');
 
-        return $this->successResponse(
+        return self::success(
             data: new SpecialtyResource($specialty),
             message: 'Specialty updated successfully.'
         );
@@ -76,7 +72,7 @@ class SpecialtyController extends Controller
 
         $specialty->delete();
 
-        return $this->successResponse(
+        return self::success(
             data: null,
             message: 'Specialty deleted successfully.'
         );

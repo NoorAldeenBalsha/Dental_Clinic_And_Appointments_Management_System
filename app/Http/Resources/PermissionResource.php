@@ -7,11 +7,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class PermissionResource extends JsonResource
 {
-    /**
-     * Transform the permission model into a clean JSON array.
-     *
-     * @return array<string, mixed>
-     */
+    //Transform the permission model into a clean JSON array.
     public function toArray(Request $request): array {
         return [
             'id' => $this->id,

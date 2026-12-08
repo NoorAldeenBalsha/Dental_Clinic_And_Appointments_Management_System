@@ -7,11 +7,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class UserResource extends JsonResource
 {
-    /**
-     * Transform the user model into a clean JSON array.
-     *
-     * @return array<string, mixed>
-     */
+    // Transform the user model into a clean JSON array.
     public function toArray(Request $request): array {
         return [
             'id' => $this->id,
