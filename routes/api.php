@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\RBAC\PermissionController;
 use App\Http\Controllers\Api\RBAC\RoleController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Clinic\AppointmentController;
+use App\Http\Controllers\Api\Clinic\MedicalRecordController;
 
 // Public Authentication Routes
 Route::prefix('auth')->group(function () {
@@ -74,3 +75,8 @@ Route::post('/appointments/{appointment}/cancel', [AppointmentController::class,
 Route::post('/appointments/{appointment}/confirm', [AppointmentController::class, 'confirm'])->middleware('permission:appointments.mark-arrived');
 Route::post('/appointments/{appointment}/arrive', [AppointmentController::class, 'markArrived'])->middleware('permission:appointments.mark-arrived');
 Route::post('/appointments/{appointment}/no-show', [AppointmentController::class, 'markNoShow'])->middleware('permission:appointments.mark-no-show');
+Route::post('/appointments/{appointment}/no-show', [AppointmentController::class, 'markNoShow'])->middleware('permission:appointments.mark-no-show');
+
+// Medical Records Management
+Route::get('/appointments/{appointment}/medical-record', [MedicalRecordController::class, 'show']) ->middleware('permission:medical-records.view');
+Route::post('/appointments/{appointment}/medical-record', [MedicalRecordController::class, 'upsert']) ->middleware('permission:medical-records.write');
