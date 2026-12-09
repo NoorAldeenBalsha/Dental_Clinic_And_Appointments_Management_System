@@ -38,7 +38,7 @@
           "response": []
         },
         {
-          "name": "Login",
+          "name": "Login - Admin",
           "event": [
             {
               "listen": "test",
@@ -60,7 +60,222 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"email\":\"admin@clinic.com\",\r\n    \"password\":\"Password123!\"\r\n    }",
+              "raw": "{\r\n    \"email\":\"admin@clinic.com\",\r\n    \"password\":\"Password123!\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login - Receptionist",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();\r",
+                  "if (res.data && res.data.access_token) {\r",
+                  "    pm.collectionVariables.set('token', res.data.access_token);\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"receptionist@clinic.com\",\r\n    \"password\":\"Password123!\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login - Doctor (Ahmad)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();\r",
+                  "if (res.data && res.data.access_token) {\r",
+                  "    pm.collectionVariables.set('token', res.data.access_token);\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"dr.ahmad@clinic.com\",\r\n    \"password\":\"Password123!\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login - Doctor (Sara)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();\r",
+                  "if (res.data && res.data.access_token) {\r",
+                  "    pm.collectionVariables.set('token', res.data.access_token);\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"dr.sara@clinic.com\",\r\n    \"password\":\"Password123!\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login - Patient",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();\r",
+                  "if (res.data && res.data.access_token) {\r",
+                  "    pm.collectionVariables.set('token', res.data.access_token);\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"patient1@clinic.com\",\r\n    \"password\":\"Password123!\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login - Restricted Patient",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();\r",
+                  "if (res.data && res.data.access_token) {\r",
+                  "    pm.collectionVariables.set('token', res.data.access_token);\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"restricted@clinic.com\",\r\n    \"password\":\"Password123!\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -227,7 +442,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"name\":\"nursing-supervisor\",\r\n    \"permissions\":[\r\n        \"appointments.view-all\",\r\n        \"appointments.mark-arrived\"\r\n        ]\r\n    }",
+              "raw": "{\r\n  \"name\": \"nursing-supervisor\",\r\n  \"permissions\": [\r\n    \"appointments.view-all\",\r\n    \"appointments.mark-arrived\",\r\n    \"patients.view-all\"\r\n  ]\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -253,7 +468,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\"permissions\":[\"appointments.mark-no-show\"]}",
+              "raw": "{\r\n  \"permissions\": [\"appointments.mark-no-show\"]\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -336,13 +551,13 @@
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "{{base_url}}/roles/5",
+              "raw": "{{base_url}}/roles/1",
               "host": [
                 "{{base_url}}"
               ],
               "path": [
                 "roles",
-                "5"
+                "1"
               ]
             }
           },
@@ -408,7 +623,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\"name\":\"Pediatric Dentistry\",\"description\":\"Dental care for children.\"}",
+              "raw": "{\r\n  \"name\": \"Pediatric Dentistry\",\r\n  \"description\": \"Specialized dental care for children.\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -462,7 +677,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{base_url}}/doctors/3/available-slots?date=2026-12-15",
+              "raw": "{{base_url}}/doctors/3/available-slots?date=2026-12-10",
               "host": [
                 "{{base_url}}"
               ],
@@ -474,7 +689,7 @@
               "query": [
                 {
                   "key": "date",
-                  "value": "2026-12-15"
+                  "value": "2026-12-10"
                 }
               ]
             }
@@ -488,7 +703,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"first_name\":\"Rami\",\r\n    \"last_name\":\"Haddad\",\r\n    \"email\":\"dr.rami@clinic.com\",\r\n    \"phone\":\"0900000099\",\r\n    \"age\":36,\r\n    \"gender\":\"male\",\r\n    \"password\":\"Password123!\",\r\n    \"slot_duration_minutes\":30,\r\n    \"specialty_ids\":[4],\r\n    \"schedules\":[\r\n        {\r\n            \"day_of_week\":1,\r\n            \"start_time\":\"09:00\",\r\n            \"end_time\":\"14:00\"\r\n            }\r\n        ]\r\n}",
+              "raw": "{\r\n  \"first_name\": \"Rami\",\r\n  \"last_name\": \"Haddad\",\r\n  \"email\": \"dr.rami@clinic.com\",\r\n  \"phone\": \"0900000099\",\r\n  \"age\": 36,\r\n  \"gender\": \"male\",\r\n  \"password\": \"Password123!\",\r\n  \"slot_duration_minutes\": 30,\r\n  \"bio\": \"Endodontics specialist.\",\r\n  \"specialty_ids\": [4],\r\n  \"schedules\": [\r\n    { \"day_of_week\": 1, \"start_time\": \"09:00\", \"end_time\": \"14:00\", \"is_active\": true },\r\n    { \"day_of_week\": 4, \"start_time\": \"10:00\", \"end_time\": \"16:00\", \"is_active\": true }\r\n  ]\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -514,7 +729,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"schedules\":\r\n    [\r\n        {\r\n            \"day_of_week\":0,\r\n            \"start_time\":\"09:00\",\r\n            \"end_time\":\"15:00\"\r\n            },\r\n        {\"day_of_week\":2,\r\n        \"start_time\":\"10:00\",\r\n        \"end_time\":\"15:00\"\r\n            }\r\n    ]\r\n}",
+              "raw": "{\r\n  \"schedules\": [\r\n    { \"day_of_week\": 0, \"start_time\": \"09:00\", \"end_time\": \"15:00\", \"is_active\": true },\r\n    { \"day_of_week\": 2, \"start_time\": \"09:00\", \"end_time\": \"15:00\", \"is_active\": true },\r\n    { \"day_of_week\": 4, \"start_time\": \"09:00\", \"end_time\": \"15:00\", \"is_active\": true }\r\n  ]\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -542,7 +757,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"first_name\":\"Nadia\",\r\n    \"last_name\":\"Karam\",\r\n    \"email\":\"nadia@clinic.com\",\r\n    \"phone\":\"0922334455\",\r\n    \"age\":33,\r\n    \"gender\":\"female\"\r\n}",
+              "raw": "{\r\n  \"first_name\": \"Nadia\",\r\n  \"last_name\": \"Karam\",\r\n  \"email\": \"nadia.patient@clinic.com\",\r\n  \"phone\": \"0922334455\",\r\n  \"age\": 33,\r\n  \"gender\": \"female\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -601,7 +816,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"doctor_id\":3,\r\n    \"specialty_id\":1,\r\n    \"appointment_date\":\"2026-12-15\",\r\n    \"start_time\":\"10:30\"\r\n}",
+              "raw": "{\r\n  \"patient_id\": 7,\r\n  \"doctor_id\": 3,\r\n  \"specialty_id\": 5,\r\n  \"appointment_date\": \"2026-12-10\",\r\n  \"start_time\": \"11:00\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -626,18 +841,12 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{base_url}}/my-appointments?timeframe=upcoming",
+              "raw": "{{base_url}}/my-appointments",
               "host": [
                 "{{base_url}}"
               ],
               "path": [
                 "my-appointments"
-              ],
-              "query": [
-                {
-                  "key": "timeframe",
-                  "value": "upcoming"
-                }
               ]
             }
           },
@@ -667,7 +876,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\"reason\":\"Schedule conflict\"}",
+              "raw": "{\"reason\": \"Late cancel\"}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -675,13 +884,13 @@
               }
             },
             "url": {
-              "raw": "{{base_url}}/appointments/2/cancel",
+              "raw": "{{base_url}}/appointments/6/cancel",
               "host": [
                 "{{base_url}}"
               ],
               "path": [
                 "appointments",
-                "2",
+                "6",
                 "cancel"
               ]
             }
@@ -694,13 +903,13 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{base_url}}/appointments/2/arrive",
+              "raw": "{{base_url}}/appointments/8/arrive",
               "host": [
                 "{{base_url}}"
               ],
               "path": [
                 "appointments",
-                "2",
+                "8",
                 "arrive"
               ]
             }
@@ -749,13 +958,13 @@
               }
             },
             "url": {
-              "raw": "{{base_url}}/appointments/1/medical-record",
+              "raw": "{{base_url}}/appointments/7/medical-record",
               "host": [
                 "{{base_url}}"
               ],
               "path": [
                 "appointments",
-                "1",
+                "7",
                 "medical-record"
               ]
             }
@@ -769,7 +978,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\"diagnosis\":\"Dental caries on tooth #36.\",\"prescription\":\"Ibuprofen 400mg\",\"procedures\":\"Composite restoration\",\"notes\":\"Avoid hard food for 24h.\"}",
+              "raw": "{\r\n  \"diagnosis\": \"Successful dental implant osseointegration on tooth #46.\",\r\n  \"prescription\": \"Amoxicillin 500mg three times daily for 5 days.\",\r\n  \"procedures\": \"Healing abutment placement and periapical X-ray verification.\",\r\n  \"notes\": \"Follow-up in 2 weeks for crown impression.\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -777,13 +986,13 @@
               }
             },
             "url": {
-              "raw": "{{base_url}}/appointments/2/medical-record",
+              "raw": "{{base_url}}/appointments/7/medical-record",
               "host": [
                 "{{base_url}}"
               ],
               "path": [
                 "appointments",
-                "2",
+                "7",
                 "medical-record"
               ]
             }
