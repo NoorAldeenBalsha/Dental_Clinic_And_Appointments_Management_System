@@ -2,7 +2,7 @@
 
 A RESTful backend API built with **Laravel** for managing dental clinic operations, including JWT authentication, dynamic Role-Based Access Control (RBAC), specialty and doctor weekly scheduling, concurrency-safe appointment booking, no-show restriction enforcement, and strictly isolated medical records.
 
-================================================================================================================================
+---
 
 ## Tech Stack
 
@@ -12,7 +12,7 @@ A RESTful backend API built with **Laravel** for managing dental clinic operatio
 - **Database:** MySQL / MariaDB / SQLite
 - **Architecture:** Thin Controllers, FormRequest Validation, Dedicated Service Layer, Eloquent API Resources, and Centralized Exception Handling
 
-================================================================================================================================
+---
 
 ## Core Features & Business Rules
 
@@ -32,15 +32,15 @@ A RESTful backend API built with **Laravel** for managing dental clinic operatio
    - Only the **assigned doctor** of an appointment can create or update its medical record (`MedicalRecordPolicy`), which automatically transitions the appointment status to `completed`.
    - Receptionists are strictly blocked (`403 Forbidden`) from viewing medical record endpoints, and `medical_record` payloads are omitted from receptionist appointment listings.
 
-================================================================================================================================
+---
 
 ## Installation & Setup
 
 ### 1. Clone the Repository & Install Dependencies
 ```bash
-git clone [https://github.com/NoorAldeenBalsha/Dental_Clinic_And_Appointments_Management_System.git](https://github.com/NoorAldeenBalsha/Dental_Clinic_And_Appointments_Management_System.git)
+git clone https://github.com/NoorAldeenBalsha/Dental_Clinic_And_Appointments_Management_System.git
 cd Dental_Clinic_And_Appointments_Management_System
-composer install 
+composer install
 ```
 
 ### 2. Configure Environment & Secrets
@@ -49,59 +49,49 @@ cp .env.example .env
 php artisan key:generate
 php artisan jwt:secret
 ```
+
 Configure your database connection in `.env` (or use the default SQLite/MySQL setup).
 
 ### 3. Run Migrations & Seed Demo Data
 ```bash
 php artisan migrate:fresh --seed
 ```
-This seeds all permissions, the 4 default roles `(admin, receptionist, doctor, patient)`, 5 dental specialties, demo staff/doctors/patients, and sample appointments.
+
+This seeds all permissions, the 4 default roles (`admin`, `receptionist`, `doctor`, `patient`), 5 dental specialties, demo staff/doctors/patients, and sample appointments.
 
 ### 4. Start the Local Server
 ```bash
 php artisan serve
 ```
-The API will be available at:`http://127.0.0.1:8000/api`
 
-================================================================================================================================
+The API will be available at: `[http://127.0.0.1:8000/api](http://127.0.0.1:8000/api)`
+
+---
 
 ## Seeded Demo Accounts
 
-All seeded accounts share the password: Password123!
-___________________________________________________________________________________________________________________________________________
-    Role    |	    Name	            Email	     |  Password  |	Notes                                                                 |
-------------|----------------|-----------------------|------------|-----------------------------------------------------------------------|
-    Admin   | System Admin	 |   admin@clinic.com	 |Password123!|	Full access to RBAC, doctors, specialties, and unrestricting patients |
-------------|----------------|-----------------------|------------|-----------------------------------------------------------------------|
-Receptionist| Lina Hassan	 |receptionist@clinic.com|Password123!| Registers patients, manages clinic bookings/arrivals; blocked         |
-            |                |                       |            | from medical records                                                  |
-------------|----------------|-----------------------|------------|-----------------------------------------------------------------------|
-    Doctor  |Dr.Ahmad Mansour|dr.ahmad@clinic.com    |Password123!| ID 3 • 30 min slots • Orthodontics & Cosmetic Dentistry               |
-------------|----------------|-----------------------|------------|-----------------------------------------------------------------------|
-    Doctor  |Dr.Sara Khoury	 |dr.sara@clinic.com	 |Password123!|	ID 4 • 45 min slots • Oral Surgery, Implants & Endodontics            |
-------------|----------------|-----------------------|------------|-----------------------------------------------------------------------|
-    Patient	|  Omar Al-Ali	 |patient1@clinic.com	 |Password123!|	ID 5 • Active patient with completed & upcoming appointments          |
-------------|----------------|-----------------------|------------|-----------------------------------------------------------------------|
-    Patient	|  Maya Darwish	 |patient2@clinic.com	 |Password123!|	ID 6 • Active patient with upcoming appointment                       |
-------------|----------------|-----------------------|------------|-----------------------------------------------------------------------|
-    Patient | Khaled Nasser  | restricted@clinic.com |Password123!|	ID 7 • Restricted for 14 days (2 no-shows within 60 days)             |
-(Restricted)|                |                       |            |                                                                       |
-------------|----------------|-----------------------|------------|-----------------------------------------------------------------------|
-____________|________________|_______________________|____________|_______________________________________________________________________|
+All seeded accounts share the password: **`Password123!`**
 
-================================================================================================================================
+| Role | Name | Email | Password | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| **Admin** | System Admin | `admin@clinic.com` | `Password123!` | Full access to RBAC, doctors, specialties, and unrestricting patients |
+| **Receptionist** | Lina Hassan | `receptionist@clinic.com` | `Password123!` | Registers patients, manages clinic bookings/arrivals; blocked from medical records |
+| **Doctor** | Dr. Ahmad Mansour | `dr.ahmad@clinic.com` | `Password123!` | ID `3` • `30 min` slots • Orthodontics & Cosmetic Dentistry |
+| **Doctor** | Dr. Sara Khoury | `dr.sara@clinic.com` | `Password123!` | ID `4` • `45 min` slots • Oral Surgery, Implants & Endodontics |
+| **Patient** | Omar Al-Ali | `patient1@clinic.com` | `Password123!` | ID `5` • Active patient with completed & upcoming appointments |
+| **Patient** | Maya Darwish | `patient2@clinic.com` | `Password123!` | ID `6` • Active patient with upcoming appointment |
+| **Patient (Restricted)** | Khaled Nasser | `restricted@clinic.com` | `Password123!` | ID `7` • Restricted for 14 days (2 no-shows within 60 days) |
+
+---
 
 ## Seeded Doctors Weekly Schedules
-____________________________________________________________________________________________________
-|         Doctor   | ID |  Slot Duration |             Working Days              |  Working Hours   |
-|------------------|----|----------------|---------------------------------------|------------------|
-| Dr.Ahmad Mansour | 3  |     30 mins    | Sunday (0), Tuesday (2), Thursday (4) |09:00 – 15:00     |
-|------------------|----|----------------|---------------------------------------|------------------|
-| Dr.Sara Khoury   | 4  |     45 mins    |        Monday (1), Wednesday (3)      | 10:00 - 16:00    |
-|------------------|----|----------------|---------------------------------------|------------------|
-|__________________|____|________________|_______________________________________|__________________|
 
-================================================================================================================================
+| Doctor | ID | Slot Duration | Working Days | Working Hours |
+| :--- | :--- | :--- | :--- | :--- |
+| **Dr. Ahmad Mansour** | `3` | `30 mins` | Sunday (`0`), Tuesday (`2`), Thursday (`4`) | `09:00` – `15:00` |
+| **Dr. Sara Khoury** | `4` | `45 mins` | Monday (`1`), Wednesday (`3`) | `10:00` – `16:00` |
+
+---
 
 ## Testing with Postman
 
@@ -112,7 +102,7 @@ ________________________________________________________________________________
    - `token`: Automatically populated via Post-response script whenever you run **Login** or **Register Patient**.
 4. Each request includes saved response **Examples** demonstrating expected success (`200`, `201`) and authorization/validation (`403`, `409`, `422`) responses across different user roles.
 
-================================================================================================================================
+---
 
 ## Recommended End-to-End Verification Flow
 
@@ -123,7 +113,7 @@ ________________________________________________________________________________
 5. **Receptionist (`receptionist@clinic.com`):** Register a patient, book on behalf of restricted patient `ID 7` (`201`), mark arrival (`POST /appointments/{id}/arrive`), and verify `GET /appointments/1/medical-record` returns `403 Forbidden`.
 6. **Doctor (`dr.ahmad@clinic.com` / `dr.sara@clinic.com`):** Verify a doctor cannot write a medical record for another doctor's appointment (`403`), then write a medical record for their own appointment (`201 Created` + automatic `completed` transition).
 
-================================================================================================================================
+---
 
 ## API Endpoints Overview
 
@@ -172,7 +162,7 @@ ________________________________________________________________________________
 - `GET /api/appointments/{appointment}/medical-record` — View medical record *(Assigned Doctor, Completed Patient, Admin)*
 - `POST /api/appointments/{appointment}/medical-record` — Create/update medical record and complete visit *(Assigned Doctor Only)*
 
-================================================================================================================================
+---
 
 ## Standardized Response Envelope
 
@@ -186,5 +176,3 @@ All endpoints return a consistent JSON structure:
   "errors": null
 }
 ```
-
-================================================================================================================================
